@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'image_upload_page.dart';
+
 class DashboardPage extends StatelessWidget {
   final String username;
 
-  const DashboardPage({
-    super.key,
-    required this.username,
-  });
+  const DashboardPage({super.key, required this.username});
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +19,7 @@ class DashboardPage extends StatelessWidget {
           Text(
             'Welcome, $username!',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           const Text(
@@ -53,6 +49,18 @@ class DashboardPage extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const ImageUploadPage(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.cloud_upload),
+            label: const Text('Upload Image'),
           ),
         ],
       ),
